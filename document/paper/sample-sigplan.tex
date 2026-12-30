@@ -1,0 +1,661 @@
+%%
+%% This is file `sample-sigplan.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `sigplan')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-sigplan.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%%
+%% The first command in your LaTeX source must be the \documentclass command.
+\documentclass[sigplan,screen]{acmart}
+
+\usepackage{subcaption}
+
+\settopmatter{printacmref=false} % Removes citation information below abstract
+\renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column
+\pagestyle{plain} % removes running headers
+
+%% NOTE that a single column version is required for 
+%% submission and peer review. This can be done by changing
+%% the \doucmentclass[...]{acmart} in this template to 
+%% \documentclass[manuscript,screen,review]{acmart}
+%% 
+%% To ensure 100% compatibility, please check the white list of
+%% approved LaTeX packages to be used with the Master Article Template at
+%% https://www.acm.org/publications/taps/whitelist-of-latex-packages 
+%% before creating your document. The white list page provides 
+%% information on how to submit additional LaTeX packages for 
+%% review and adoption.
+%% Fonts used in the template cannot be substituted; margin 
+%% adjustments are not allowed.
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+% \setcopyright{none}
+\setcopyright{acmcopyright}
+\copyrightyear{2018}
+\acmYear{2018}
+\acmDOI{XXXXXXX.XXXXXXX}
+
+
+\acmConference[Advanced Distributed Systems]{}{2022}{ShanghaiTech}
+%% These commands are for a PROCEEDINGS abstract or paper.
+% \acmConference[Conference acronym 'XX]{Make sure to enter the correct
+%   conference title from your rights confirmation emai}{June 03--05,
+%   2018}{Woodstock, NY}
+%
+%  Uncomment \acmBooktitle if th title of the proceedings is different
+%  from ``Proceedings of ...''!
+%
+% \acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%  June 03--05, 2018, Woodstock, NY} 
+\acmPrice{15.00}
+\acmISBN{978-1-4503-XXXX-X/18/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Improving Apache Cassandra Write Performance Using Primary Index}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Jiang Qisheng}
+\email{jiangqsh@shanghaitech.edu.cn}
+\affiliation{%
+  \institution{ShanghaiTech University}
+  % \streetaddress{P.O. Box 1212}
+  \city{Shanghai}
+  % \state{Ohio}
+  \country{China}
+  % \postcode{43017-6221}
+}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+% \renewcommand{\shortauthors}{Trovato and Tobin, et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Apache Cassandra is an open-source NoSQL distributed database for scalability and high availability without compromising performance.
+It is a combination of Amazon's Dynamo distributed storage and replication techniques and Google's Bigtable data and storage engine model.
+Although Apache Cassandra has been widely used in the industry, there are still lots of aspects to improve. 
+In the paper, we revisit the storage engine in Apache Cassandra, 
+explore the bottleneck of the storage engine and 
+improve its write performance using the existing primary index.
+% We modify the relation between index file and data file within the same SSTable 
+% and propose two different compaction approaches for Cassandra using their primary index to minimize the overhead caused by compaction.
+Our results show that index compaction can significantly improve 
+the write performance for most workloads.
+\end{abstract}
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+  <ccs2012>
+     <concept>
+         <concept_id>10002951.10003152.10003517.10003519</concept_id>
+         <concept_desc>Information systems~Distributed storage</concept_desc>
+         <concept_significance>500</concept_significance>
+         </concept>
+     <concept>
+         <concept_id>10002951.10002952.10003190.10003195.10010836</concept_id>
+         <concept_desc>Information systems~Key-value stores</concept_desc>
+         <concept_significance>500</concept_significance>
+         </concept>
+   </ccs2012>
+\end{CCSXML}
+  
+\ccsdesc[500]{Information systems~Distributed storage}
+\ccsdesc[500]{Information systems~Key-value stores}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Apache Cassandra, NoSQL, Distributed storage, Key-value stores, Write Performance}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+
+\section{Introduction}
+
+Nowadays, many companies have to deal with hundreds of millions of data. It has become impossible for a standalone database to deal with such huge data requests. 
+Therefore, distributed databases have emerged, which provide high performance to handle the challenges of storing big data and also come with high availability, reliability, scalability, and fault-tolerance.
+% https://cassandra.apache.org/_/index.html
+Apache Cassandra~\cite{Madisyn2012-ba} is an open-source NoSQL distributed database for scalability and high availability without compromising performance. 
+Apache Cassandra is evolved from Facebook's Cassandra~\cite{fb:Cassandra} and is widely used by thousands of companies such as Apple, Facebook (Meta), Netflix, and so on.
+Linear scalability and proven fault-tolerance on commodity hardware or cloud infrastructure make it the perfect platform for mission-critical data.
+
+Although Apache Cassandra has been widely used in the industry, there are still lots of aspects to improve. 
+Some researchers~\cite{FH:consistency-anomalies-cassandra,GP:Consistency-Cassandra} focus on their consistency 
+while others~\cite{MS:Elasticity-Cassandra} want to improve the elasticity and scalability of Apache Cassandra.
+MR-RHVH~\cite{ES:Partitioning-Cassandra} adopted Rendezvous hashing and came up with a new partitioning framework.
+CaSSanDra ~\cite{MP:CaSSanDra} utilized SSD to speed up Cassandra's cache.
+But they do not touch another significant aspect of Apache Cassandra yet, the storage engine.
+
+In the paper, we revisit the
+storage engine in Apache Cassandra and redesign the storage
+engine using the existing primary index in each SSTable.
+We modify the relation between the index file and data file within the same SSTable 
+and propose two different compaction approaches for Cassandra using their primary index to minimize the overhead caused by compaction.
+We evacuate performance using JMH and YCSB benchmarks and
+results show that using index compaction can significantly improve 
+the write performance for most workloads.
+
+The rest of the paper is organized as follows. We first
+describe the background in the~\autoref{sec:bg}.
+The~\autoref{sec:de} explains the new design of Cassandra,
+and the~\autoref{sec:dis} discusses the new design.
+The~\autoref{sec:eva}
+analyzes its performance.
+We briefly describe future work in the~\autoref{sec:fur}
+related work in the~\autoref{sec:rel}, and conclude in the~\autoref{sec:con}.
+
+
+
+\section{Background}
+\label{sec:bg}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.9\columnwidth, page=8]{pic/final.pdf}
+  \caption{An Overview of Cassandra}
+  \label{fig:cassandra}
+\end{figure}
+
+Apache Cassandra presents a partitioned wide column storage model with eventually consistent semantics.
+It is a combination of Amazon's Dynamo~\cite{AWS:Dynamo} distributed storage and replication techniques and Google's Bigtable~\cite{GG:Bigtable} data and storage engine model using a staged event-driven architecture (SEDA)~\cite{WM:SEDA}. 
+Apache Cassandra is developed to meet emerging requirements for scalable, reliable, and highly available storage systems. The main components of Apache Cassandra are shown in~\autoref{fig:cassandra}.
+
+\subsection{Distributed Replication}
+
+Apache Cassandra is a highly scalable and reliable NoSQL distributed database and is used in web-based applications which serve plenty of clients and process large-scale data. 
+Apache Cassandra guarantees high availability and partition tolerance and looses the data consistency to eventual consistency.
+
+\paragraph{Dataset Partitioning}
+Apache Cassandra partitions all data stored in the system using the consistent hash function to achieve horizontal scalability.
+Each partition also is replicated to multiple physical nodes.
+Similar to the Chord~\cite{SI:Chord} algorithm, Apache Cassandra maps every node and keys into the same space using the token ring.
+Assume that the replication factor (RF) of Apache Cassandra is $n$, and the first node to which the key $k$ belongs is $t_1$. 
+Then the key also would be replicated into nodes $t_2, t_3, \cdots, t_n$ according to the positions in the token ring.
+Apache Cassandra also introduces ``virtual nodes'' to keep the load balance.
+
+\paragraph{Gossip}
+Apache Cassandra's replication protocols and dataset partitioning rely on knowing which nodes are alive and dead in the cluster. 
+Apache Cassandra adopted gossip protocol~\cite{DA:Epidemic} to propagate basic cluster information and to share liveness information in a distributed fashion.
+The information is versioned with a vector clock of {\tt (generation, version)} tuples.
+
+\subsection{Data Model}
+
+Similar to Google's Bigtable, Apache Cassandra's data model is quite different from the traditional relational database management system.
+\begin{itemize}
+  \item {\bf Key Space} is similar to the term {\it database} in the traditional relational database management system. It could contain several tables.
+  \item {\bf Table} is the same as the traditional relational database management system. But the data which belongs to the same table might be stored in different nodes physically. A table consists of several partitions.
+  \item {\bf Partition} is defined by a partition key. Each partition may contain several rows or none. Several partitions are stored in an SSTable file physically.
+  \item {\bf Row} is composed of several cells and their metadata. Rows within the same partition are mapped to the same partition key.
+  \item {\bf Cell} stores the data in each column and also contains metadata of each column. Cells in the same row are ordered in ascending dictionary order.
+\end{itemize}
+
+\subsection{Storage Engine}
+Apache Cassandra's storage engine consists of three main components.
+\begin{itemize}
+  \item {\bf Commit Log} is an append-only log of all mutations local to a Cassandra node. Any data inserted into Cassandra would first be written into the commit log and then insert into the memtable. The commit log is used to maintain the durability of the Cassandra in the case of a system crash or power loss.
+  \item {\bf Memtable} is a skip list in memory where Cassandra buffers write. Memtables are flushed to the disk and become SSTables eventually.
+  \item {\bf SSTable} (Sorted-String Table) is the immutable data file on disk for persisting data in Cassandra. 
+  An SSTable can be flushed from the memtable in memory or be streamed from other nodes.
+\end{itemize} 
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\columnwidth, page=1]{pic/final.pdf}
+  \caption{An Illustration of Compaction in Apache Cassandra}
+  \label{fig:compaction}
+\end{figure}
+
+In order to avoid too many SSTables in each node, Cassandra combines multiple SSTables into a new one and the process is called {\it compaction} (shown in~\autoref{fig:compaction}).
+Once the new SSTable has become persistent in the disk, the old SSTables can be removed safely.
+Cassandra also has different compaction strategies and choosing an appropriate compaction strategy would speed up the performance of both querying and compaction itself.
+\begin{itemize}
+  \item {\bf Size Tiered Compaction Strategy} (STCS) is the default compaction strategy. The basic idea of STCS is to merge SSTables of approximately the same size. It allows overlap between SSTables.
+  \item {\bf Leveled Compaction Strategy} (LCS) is optimized for read-intensive workloads or workloads with lots of updates and deletes. The idea of LCS is that all SSTables are put into different levels and Cassandra guarantees that no overlapping SSTables are in the same level except level $0$.
+  \item {\bf Time Window Compaction Strategy} (TWCS) is designed for immutable time series data.
+\end{itemize}
+
+Apache Cassandra mainly has three simple methods {\tt insert}, {\tt get}, and {\tt delete}. 
+Deleting a row in Cassandra actually inserts a new row with a tombstone for the same key while
+removing stale rows which also is named garbage collection (GC) in SSTables actually happens during compaction. 
+
+\subsection{Streaming}
+
+Streaming refers to the process that a local node in the Apache Cassandra cluster copies data from other remote nodes. 
+As shown in~\autoref{streaming_example}, it is used by nodes within the Apache Cassandra cluster to exchange data in the form of SSTables.
+Streaming is performed for several reasons, such as SSTable Repair, Host Replacement, Range movements, Bootstrapping, Rebuild, Cluster expansion, and so on.
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.9\columnwidth, page=5]{pic/final.pdf}
+  \caption{An Illustration of Streaming in Apache Cassandra}
+  \label{fig:streaming_example}
+\end{figure}
+
+As shown in~\autoref{fig:streaming}, there are four stages when streaming. 
+\begin{enumerate}
+  \item {\bf Streaming initialization}. 
+  In this stage, the source node initializes a streaming session and sends an {\tt init} message to the target node.
+  \item {\bf Streaming preparation}. 
+  In this stage, the source node sends a {\tt prepare} message to the target node to request the range the source node needs. 
+  After receiving the message, the target node searches and responds to the source node with the corresponding SSTables according to the range.
+  \item {\bf File Streaming}. 
+  In this stage, the target node sends files the source node needs.
+  \item {\bf Streaming Completion}.
+  After finishing streaming tasks, one node sends a {\tt complete} message to the other node and waits for the {\tt complete} message from the other node.
+  After the node receives the message, streaming has been completed.
+\end{enumerate}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.9\columnwidth, page=9]{pic/final.pdf}
+  \caption{The Process of Streaming in Apache Cassandra}
+  \label{fig:streaming}
+\end{figure}
+
+There are also two different types of streaming.
+\begin{itemize}
+  \item {\bf Partitions based Streaming}.
+  If there are only some partitions within the SSTables that need to be sent, Cassandra reifies SSTables into objects and sends them to target nodes during streaming.
+  \item {\bf Entire SSTables based Streaming}.
+  Cassandra also supports sending a whole file rather than individual partitions to target nodes when possible. 
+\end{itemize}
+
+\section{Design}
+\label{sec:de}
+
+In order to improve the write performance, we revisit the storage engine in Apache Cassandra and redesign the storage engine using the existing primary index in each SSTable.
+
+\subsection{SSTable}
+
+
+In the original Cassandra, each SSTable comprises multiple components stored in separate files, such as data file, index file, filter file, and so on.
+As shown in~\autoref{fig:index_original}, the data file stores the actual data for each partition, while
+the index file contains the {\tt key} and {\tt offset} in the data file for each partition.
+These index files are used to accelerate get operation in Cassandra.
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.5\columnwidth, page=3]{pic/final.pdf}
+	\caption{An Illustration of Index File in Original Cassandra}
+  \label{fig:index_original}
+\end{figure}
+
+
+When looking up a certain key, the Cassandra locates the node containing the key according to the consistent hash ring and the token of the key. 
+Then Cassandra searches SSTables which potentially may contain the key in the node.
+The storage engine first uses the index file to check whether the SSTable contains the key rather than searching the data file directly.
+If so, the storage engine accesses the real value from the data file easily according to the {\tt offset} in the index file.
+
+The relation between index files and data files is a bijection, also known as one-to-one correspondence.
+However, the bijection relation restricts the compaction operation, 
+so Cassandra has to load all data files into memory, merge and sort them into a series of new data files, 
+and then generate corresponding new index files according to data files.
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.5\columnwidth, page=4]{pic/final.pdf}
+	\caption{An Illustration of Index File in Our Cassandra}
+	\label{fig:index_muti}
+\end{figure}
+
+In order to fully use the primary index rather than reading, we add another field for each key in index files named {\tt file number} (shown in~\autoref{fig:index_muti}).
+The {\tt file number} represents which file the value resides in for each key.
+Therefore, the relation between index files and data files is no longer bijection but becomes one-to-many correspondence
+which means an index file may associate with multiple data files and real values of keys in the index file may reside in different data files.
+In other words, each SSTable's component contains an index file and several data files.
+
+Looking up keys using index files is also changed for the new SSTable.
+The storage engine accesses the real value according to the {\tt offset} and {\tt file number} after locating the key in the index file.
+The {\tt file number} indicates which file the value belongs to and the {\tt offset} helps the storage engine locate the value fast.
+
+
+\subsection{Compaction}
+
+Compaction is a significant operation in the storage engine as we mentioned before.
+With compaction, Cassandra could avoid too many SSTables in each node,
+speed up querying and reading performance, as well as,
+remove stale data from SSTables.
+
+\paragraph{Normal Compaction}
+In the original Cassandra, compaction involves data files for selected SSTables which need to be compacted. 
+Cassandra needs to load numerous huge data files into memory and generate a series of new data files. At last, Cassandra needs to generate a series of new index files according to new data files to form new SSTables with data files.
+
+Although compaction is necessary for speeding up reading and GC in SSTables, compaction is still time-consuming, wastes unnecessary resources such as the CPU and memory to generate new SSTables, and causes large write amplification.
+Compaction is harmful to the CPU utilization and IO bandwidth, as well as wears out SSD.
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\columnwidth, page=2]{pic/final.pdf}
+  \caption{An Illustration of Index Compaction}
+  \label{fig:index_compaction}
+\end{figure}
+
+\paragraph{Index Compaction}
+During compaction, multiple files are read into memory, sorted, and written back. 
+However, compaction actually only needs to sort keys, while values can be managed separately. 
+Therefore, Cassandra introduces a new approach to compaction named {\it Index Compaction}.
+As shown in~\autoref{fig:index_compaction}, 
+Cassandra only loads index files rather than data files into memory, merges them, and sorts them into a series of new index files.
+As for the data files, Cassandra leaves data files alone and moves them into corresponding new SSTables rather than modifying them.
+
+Index compaction makes compaction more lightweight and more friendly to memory and CPU
+by avoiding loading numerous data files into memory, 
+Using index files to compaction also leaves the minimum footprint in memory,  prevents compaction from wasting unnecessary CPU resources and IO bandwidth,
+as well as, decreases write amplification caused by compaction.
+At the same time, Cassandra still can
+avoid too many SSTables in each node to speed up query operation by Index compaction.
+
+However, stale data is also accumulated during the index compaction.
+For example, a deleted key with a tombstone should be removed during the compacting by generating new data files.
+The key in the index file is removed during index combination, 
+but the value in the data file is still in the data file 
+because index compaction does not involve any operations for data files.
+
+On the other hand, an index file could contain a huge number of data files after multiple index compaction.
+It is also harmful to reading operations, especially range queries, because contiguous keys indexed by the index file could separate into a huge number of different data files. 
+Reading different data within the same SSTable has to read different data files.
+
+\paragraph{GC Compaction}
+Given the disadvantages caused by index compaction, Cassandra has to fix it when necessary.
+Another compaction approach has been introduced into Cassandra called {\it GC Compaction}.
+% GC compaction mainly involves SSTables whose index files contains too many data files. 
+GC compaction selects these SSTables whose index files contain too many data files, loads index files with data files into memory,
+merges them, and sorts them into  a series of new index files and new data files.
+Each new index file only maps to a new data file.
+
+Cassandra removes stale data and avoids too many data files within an SSTable by GC compaction.
+Cassandra triggers GC compaction in a naive way.
+The storage engine selects SSTables in which the number of data files meets a threshold periodically and then triggers GC compaction for these SSTables.
+
+\subsection{Streaming}
+
+Although the new format of SSTable provides lots of advantages during compaction, 
+a difficult problem about streaming comes along with it.
+
+
+\paragraph{Partitions based}
+As we mentioned above, partitions based streaming has to reify SSTables into objects.
+In order to reify SSTables into objects correctly, 
+Cassandra needs to get data through index files rather than using data files directly,
+because some part of data within data files is stale and the order of keys within data files might also be out-of-date.
+
+\paragraph{Entire SSTables based}
+Entire SSTables based streaming is quite different.
+Simply, Cassandra could transfer all data files within an SSTable directly.
+However, this method has quite a few drawbacks.
+Firstly, stale data might be transmitted because data files might contain out-of-date data.
+It increases the data size that needs to be transferred and wastes IO bandwidth.
+Secondly, 
+{\tt file number}s might conflict with some files already in the target node.
+Index files distinguish different data files through {\tt file number}s and find the corresponding data correctly.
+Cassandra might read incorrect data after streaming caused by {\tt file number}s conflict.
+
+Therefore, Cassandra introduces {\it Fake Compaction} before streaming to avoid it.
+Fake compaction generates a new data file and a new index file according to the original index file which is transmitted.
+The differences between the new index file and the original one are the {\tt file number} and {\tt offset} for each key.
+The {\tt file number} and {\tt offset} both point to the new data file.
+When streaming, Cassandra utilizes the new index file and data file to replace the original index file and data files within the SSTable,
+so that there is only an index file and a data file which need to be transferred to the target node for the SSTable.
+
+
+\section{Discussion}
+\label{sec:dis}
+
+\paragraph{Decouple the Keys and Values}
+As mentioned before, the major performance cost of the storage engine for Cassandra is compaction.
+Compacting only keys could significantly reduce the overhead during the compaction since values are considerably longer than keys in Cassandra.
+Therefore, decoupling the keys and values would significantly speed up the performance of compaction.
+
+\paragraph{Decouple Compaction Functions}
+There are mainly two functions for compaction in Cassandra.
+The one is avoiding too many SSTables in each node to speed up query operation.
+The other is removing stale data within SSTables. 
+We decouple these two functions into two different compaction approaches, index compaction and GC compaction.
+Index compaction is used to avoid too many SSTables in each node to speed up query operation,
+while GC compaction is used to remove stale data within SSTables.
+
+\paragraph{Relation with Compaction Strategies}
+New compaction approaches i.e., index compaction and GC compaction,
+are orthogonal to compaction strategies, such as STCS, LCS, and TWCS.
+These approaches easily combine with different compaction strategies.
+
+\paragraph{Reduce {\tt SYNC} as much as Possible}
+The system call {\tt SYNC} such as {\tt fsync}, {\tt fdatasync}, and {\tt msync} for the filesystem is very bulky. 
+But they are essential for maintaining persistency and guaranteeing data durability even though they are also harmful to performance.
+Each new SSTable has to be persisted using {\tt SYNC} after compaction.
+Eliminating unnecessary {\tt SYNC} and reducing {\tt SYNC} as much as possible also would improve the performance of compaction.
+There is no new data file generated after index compaction.
+Therefore, {\tt fsync} can be eliminated.
+
+\paragraph{Cache friendly} 
+Data files are not modified after index compaction.
+Therefore, data in both key cache in the Cassandra and page cache in the operating system is still valid.
+Reading also benefits from the cache.
+
+\section{Evaluation}
+\label{sec:eva}
+
+In this section, we present evaluation results that demonstrate the benefits of the new design of Cassandra.
+
+Experiments are run on a Cassandra cluster with three nodes.
+One node is run on a testing machine with Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz processors and 256G of memory.
+\footnote{JMH experiments are only run in this node.}
+The operating system
+is 64-bit Linux 5.15, and the file system used is xfs.
+The other two nodes are run on a testing machine with Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz processors and 192G of memory.
+The operating system
+is 64-bit Linux 5.13, and the file system used is xfs.
+
+\subsection{JMH}
+
+Java Microbenchmark Harness (JMH)~\cite{java:jmh} is a Java harness for developers to build micro benchmarks. We use the default JMH in Cassandra to test the performance of compaction and streaming operations.
+\footnote{
+The streaming test only involves the output stage and does not consider the situation of the network.}
+
+\begin{table}[htp]
+  \centering
+  \caption{The Average Execution Time of Compaction and Streaming}
+  \label{tab:my-table}
+  \begin{tabular}{crr}
+  \hline
+  Average Execution Time & \multicolumn{1}{c}{Index} & \multicolumn{1}{c}{Normal} \\ \hline
+  Compaction (ms/op) & 46.153 & 451.618 \\
+  Entire Streaming (s/op) & 3.819 & 1.882 \\
+  Partitions Streaming (s/op) & 2.695 & 1.238 \\ \hline
+  \end{tabular}
+\end{table}
+
+
+As shown in~\autoref{tab:my-table}, Index means using index compaction,
+and normal means using original compaction.
+Index compaction is faster about $10\times$ than the normal compaction. 
+It is because index compaction only involves keys in index files, 
+while normal compaction has to load all values from data files.
+
+Both entire and partitions streaming is slower about $2\times$ than the original one.
+The reason is Cassandra has to trigger fake compaction or read from different data files before streaming when using index compaction.
+But the overhead is acceptable considering that the performance improvement of compaction is quite large and streaming is an infrequent operation.
+
+\subsection{YCSB Benchmarks}
+
+The ``Yahoo! Cloud Serving Benchmark'' (YCSB) benchmark~\cite{ycsb} is 
+a framework and includes a set of core workloads that define a basic benchmark for cloud systems to evaluate the performance of Cassandra. 
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\columnwidth, page=7]{pic/final.pdf}
+  \caption{The Throughput of YCSB in Leveled Compaction Strategy}
+  \label{fig:res_leveled}
+\end{figure}
+
+\autoref{fig:res_leveled} shows the throughput of YCSB in leveled compaction strategy.
+Index-Level represents our index compaction approach and the Cass-Level represents the original compaction in the original Cassandra.
+
+The write performance of Index-Level is better than Cass-Level. 
+Especially, for Load A ($100\%$ write workload), the throughput of Index-Level improved by $12\%$ compared with the Cass-Level.
+
+But for the read-intensive workloads, such as
+Workload B (read mostly workload, a 95/5 reads/write mix), and
+Workload C (read only workload, $100\%$ read),
+the throughput of Index-Level is sightly lower than Cass-Level.
+The reason is reading might be from different data files even within the same SSTable after using index compaction.
+
+For other workloads, such as
+Workload A (update heavy workload, a mix of 50/50 reads and write),
+Workload D (read latest workload, new records are inserted), and
+Workload F (read-modify-write workload, read a record, modify it, and write back the changes), 
+the throughput of Index-Level is still better than Cass-Level.
+
+
+% \begin{figure}[htp]
+%   \centering
+%   \includegraphics[width=\columnwidth, page=6]{pic/final.pdf}
+%   \caption{The Throughput of YCSB in Size Tiered Compaction Strategy}
+%   \label{fig:res_tiered}
+% \end{figure}
+
+
+\section{Future Work}
+\label{sec:fur}
+
+\paragraph{When to trigger GC compaction}
+Basically, GC compaction can be triggered periodically.
+Cassandra also can perform GC compaction in idle time, such as the midnight.
+We also can utilize some machine learning based methods to find a more appropriate time to trigger GC compaction and adapt automatically according to different workloads.
+
+\paragraph{Reuse}
+Fake compaction during streaming actually is a GC compaction which involves only one SSTable.
+The new index file and new data file can be reused for the SSTable to serve reading operation.
+
+
+\section{Related Work}
+\label{sec:rel}
+
+Prior works also concentrate on other different aspects to improve Apache Cassandra. 
+
+\citet{FH:consistency-anomalies-cassandra} reproduced the phenomenon of consistency anomalies in Apache Cassandra and investigated in greater depth the low-level mechanisms that give rise to stale reads.
+
+\citet{GP:Consistency-Cassandra} strengthened the consistency of Cassandra through using the Oracle Berkeley DB Java Edition High Availability storage engine for data replication and a replicated directory for maintaining membership information.
+
+\citet{MS:Elasticity-Cassandra} discussed methods for improving dynamic scaling performance by keeping the heavily accessed file in the page cache.
+
+MapReduce Rendezvous Hashing-Based Virtual Hierarchies (MR-RHVH) framework~\cite{ES:Partitioning-Cassandra} adopted Rendezvous hashing is proposed for scalable partitioning of Cassandra NoSQL database. 
+
+\citet{MP:CaSSanDra} investigated the performance of hybrid SSD-HDD systems and utilized SSD as a cache to speed up Cassandra.
+
+\section{Conclusion}
+\label{sec:con}
+
+NoSQL databases especially distributed NoSQL databases, such as Apache Cassandra,
+have become a fundamental building
+block in data-intensive applications. 
+In this paper, we
+propose two different compaction approaches for Cassandra to minimize the overhead caused by compaction
+and improve its write performance.
+Our results show that index compaction can significantly improve 
+the write performance for most workloads.
+
+
+
+\section*{Acknowledgments}
+
+We thank Professor Jingzhu He and Professor Chundong Wang
+for their suggestions and comments on
+this work at various stages.
+
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{sample-base}
+
+%%
+%% If your work has an appendix, this is the place to put it.
+% \appendix
+
+% \section{Research Methods}
+
+\end{document}
+\endinput
+%%
+%% End of file `sample-sigplan.tex'.
